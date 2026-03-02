@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <style>
+    @font-face {
+      font-family: SequelSerif;
+      src: url(font/Sequel\ Sans\ Book\ Head.ttf) format(truetype);
+      font-weight: 300;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: SequelSerif;
+      src: url(font/Sequel\ Sans\ Roman\ Head.ttf) format(truetype);
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: SequelSerif;
+      src: url(font/Sequel\ Sans\ Medium\ Head.ttf) format(truetype);
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: SequelSerif;
+      src: url(font/Sequel\ Sans\ Semi\ Bold\ Head.ttf) format(truetype);
+      font-weight: 600;
+      font-style: normal;
+    }  
+    @font-face {
+      font-family: SequelSerif;
+      src: url(font/Sequel\ Sans\ Bold\ Head.ttf) format(truetype);
+      font-weight: 700;
+      font-style: normal;
+    }
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin: 0 auto;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #000;
+      width: 100%;
+      max-width: 1440px;
+    }
+
+    .header__nav {
+      margin: 0 auto;
+      max-width: 1440px;
+      padding: 30px 49px;
+      background-color: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header__nav::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, #6168DB, #EAC5FF);
+      z-index: 2;
+    }
+
+    .header__nav__menu {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      color: #fff;
+      list-style: none;
+    }
+
+    .header__nav__menu a{
+      text-decoration: none;
+      color: inherit;
+      font-family: SequelSerif, sans-serif;
+      font-weight: 700;
+      font-size: 1.563rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+      display: inline-block;
+    }
+
+    .header__nav__menu a:hover {
+      transform: scale(1.1);
+      color: #C1C1CD;
+      cursor: pointer;
+    }
+    .container__main {
+      background-image: url(img/bg-main.png);
+      background-position: bottom center;
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+      font-family: SequelSerif, sans-serif;
+    }
+
+    .container__main__info {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      margin-bottom: 100px;
+    }
+
+    .container__main__info__title{
+      font-size: 4.063rem;
+      font-weight: 400;
+    }
+
+    .container__main__info__txt {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-top: 18px;
+    }
+
+    .container__main__subinfo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .container__main__subinfo_caja {
+      width: 40%;
+      border-left: 2px solid;
+      border-image-source: linear-gradient(to bottom, #EAC5FF, #6168DB);
+      border-image-slice: 1;
+      padding-left: 20px;
+      font-family: SequelSerif, sans-serif;
+      font-weight: 400;
+      font-size: 1.25rem;
+    }
+
+    .container__logotipo {
+      color: #fff;
+      font-family: 'SequelSerif', sans-serif;
+    }
+
+    .container__logotipo__content__bg {
+      background-image: url(img/bg-mid.png); 
+      background-position: top center;
+      background-repeat: no-repeat;
+      padding-bottom: 230px;
+    }
+
+    .subtitle_section {
+      background-color: #fff;
+      color: #000;
+      height: 260px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3.125rem;
+      font-weight: 700;
+      font-family: 'SequelSerif', sans-serif;
+    }
+
+    .container__logotipo__content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 180px 0 0;
+    }
+
+    .container__logotipo__content__title {
+      font-size: 2.25rem;
+      font-weight: 300  ;
+    }
+
+    .container__logotipo__content__subtitle {
+      font-size: 3rem;
+      font-weight: 500;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .container__logotipo__content__info {
+      display: flex;
+      gap: 120px;
+      align-items: center;
+      margin-top: 46px;
+    }
+
+    .container__logotipo__content__info__caja {
+      width: 30%;
+    }
+
+    .container__logotipo__content__info__caja__txt {
+      font-size: 1.1rem;
+      font-weight: 300;
+    }
+
+    .container__logotipo__content__info__caja__img img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container__logotipo__content__variantes {
+      color: #000;
+      background-color: #C1C1CD;
+      border-top-left-radius: 38px;
+      border-bottom-left-radius: 38px;
+
+      margin-right: -120px;
+      padding-right: 160px;
+      margin-left: 0;
+      padding-left: 40px;
+
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.5fr;
+      gap: 30px;
+      align-items: end;
+      margin-top: 20px;
+    }
+
+    .variante__title {
+      font-size: 1.875rem;
+      margin-bottom: 40px;
+      font-weight: 300;
+      text-align: center;
+    }
+
+    .variante__card {
+      height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 8px;
+    }
+
+    .variante__descrp {
+      font-size: 1.25rem;
+      padding-left: 20px;
+    }
+
+    .container__logotipo__centro {
+      text-align: center;
+    }
+
+    .container__logotipo__content__txt {
+      max-width: 1000px;
+      margin: 0 auto 40px auto;
+      font-size: 1.563rem;
+      font-weight: 400;
+      padding-top: 40px;
+    }
+
+    .container__logotipo__content__rules img {
+      max-width: 100%;
+      margin-top: 100px;
+    }
+
+    .container__logotipo__subcentro {
+      text-align: center;
+    }
+
+    .incorrect {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin: 60px auto 0;
+      max-width: 1000px;
+    }
+
+    .incorrect__title {
+      background-color: #fff;
+      color: #000;
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 1.2rem;
+      align-self: flex-start;
+    }
+
+    .incorrect__content {
+      width: 100%;
+    }
+
+    .incorrect__content__fila {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      width: 100%;
+    }
+
+    .incorrect__content__fila__ej img {
+      max-height: 40px;
+    }
+
+    .incorrect__content__fila__txt {
+      border: 1px solid #fff;
+      border-radius: 40px;
+      padding: 12px 30px;
+      font-size: 0.9rem;
+      width: 400px;
+      text-align: center;
+    }
+
+    .container__elementos {
+
+      color: #fff;
+      font-family: 'SequelSerif', sans-serif;
+    }
+
+    .container__elementos__content {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 100px 0 60px;
+      background-image: url(img/bg-down.png);
+      background-position: top center;
+      background-repeat: no-repeat;
+    }
+
+    .elementos__hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      margin-bottom: 80px;
+    }
+
+    .elementos__hero::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 0.5px;
+      background: #fff;
+      z-index: 1;
+    }
+
+    .elementos__hero__side {
+      width: 30%;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .elementos__hero__img {
+      width: 35%;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+    }
+
+    .elementos__hero__img img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .elementos__hero__title {
+      font-size: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .elementos__hero__pill {
+      background-color: #fff;
+      color: #000;
+      display: inline-block;
+      padding: 12px 35px;
+      border-radius: 50px;
+      font-weight: 300;
+      font-size: 1.1rem;
+    }
+
+    .elementos__description {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .elementos__description p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      margin-bottom: 30px;
+      color: #fff
+    }
+
+    .elementos__description--highlight {
+      font-weight: 400;
+      color: #fff;
+    }
+
+    .fotografia__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #C1C1CD;
+      border-radius: 40px;
+      padding: 60px;
+      color: #000;
+      font-family: 'SequelSerif', sans-serif;
+    }
+
+    .fotografia__subtitle {
+      padding: 80px 0;
+    }
+
+    .shooting-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .shooting-title {
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    .shooting-palette {
+      display: flex;
+      gap: 8px;
+    }
+
+    .color-swatch {
+      width: 50px;
+      height: 15px;
+      border-radius: 4px;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      anchor-name: --carousel;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel__item {
+      flex: 0 0 32%;
+      scroll-snap-align: start;
+      aspect-ratio: 1 / 1.2;
+      background-color: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .carousel__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel::scroll-button(left),
+    .carousel::scroll-button(right) {
+      position: fixed;
+      position-anchor: --carousel;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel::scroll-button(left) {
+      position-area: left center;
+      content: "←";
+      margin-left: -25px;
+    }
+
+    .carousel::scroll-button(right) {
+      position-area: right center;
+      content: "→";
+      margin-right: -25px;
+    }
+
+    .carousel::scroll-marker-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .carousel__item::scroll-marker {
+      content: "";
+      width: 50px;
+      height: 8px;
+      background: #2D1E1B;
+      border-radius: 4px;
+      cursor: pointer;
+      opacity: 0.3;
+    }
+
+    .carousel__item::scroll-marker:target-current {
+      opacity: 1;
+    }
+
+    .shooting-divider {
+      width: 100%;
+      height: 2px;
+      background: #6168DB;
+      margin: 60px 0;
+      opacity: 0.5;
+    }
+  </style>
+  <title>RappiCard</title>
+</head>
+<body>
+  <header>
+    <nav class="header__nav">
+      <a href="https://www.rappipay.co/">
+        <img src="img/rappipay-log.png" alt="" class="header__nav__logo">
+      </a>
+      <ul class="header__nav__menu">
+        <li class="header__nav__menu__item"><a href="#seccion-logotipo">Logotipo</a></li>
+        <li class="separation">|</li>
+        <li class="header__nav__menu__item"><a href="#seccion-elementos">Elementos Visuales</a></li>
+        <li class="separation">|</li>
+        <li class="header__nav__menu__item"><a href="#seccion-fotografia">Fotografía</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="container__main">
+      <div class="container__main__info">
+        <h1 class="container__main__info__title">RappiCuenta</h1>
+        <p class="container__main__info__txt">
+          Di adiós para siempre a las cuotas de manejo y hola a una cuenta que te da rentabilidad solo por tener tu saldo con nosotros.
+        </p>
+      </div>
+      <div class="container__main__subinfo">
+        <div class="container__main__subinfo_caja">
+          <p>
+            Dale nombre a tus metas con nuestros "Bolsillos" y observa cómo tu futuro toma forma en "Bóvedas" que hacen crecer tu dinero. Recibe tu sueldo, paga tus servicios y usa tu tarjeta débito para todo, en cualquier parte del mundo.
+          </p>
+        </div>
+        <div class="container__main__subinfo_caja">
+          <p>
+            Esto no es solo una cuenta de ahorros. Es el motor de tus planes, 100% digital y 100% tuyo.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="container__logotipo">
+      <div class="subtitle_section" id="seccion-logotipo">
+        Logotipo
+      </div>
+      <div class="container__logotipo__content__bg">
+        <div class="container__logotipo__content">
+          <h3 class="container__logotipo__content__subtitle">
+            Construcción, área segura y aplicación RappiCuenta
+          </h3>
+          <div class="container__logotipo__content__info">
+            <div class="container__logotipo__content__info__caja">
+              <p class="container__logotipo__content__info__caja__txt">Al momento de utilizar nuestro logotipo es importante establecer un respeto por el área segura, la legibilidad y el medio donde vamos a usarlo, ya sea digital e impreso.</p>
+            </div>
+            <div class="container__logotipo__content__info__caja__img">
+              <img src="img/area-segura.png" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="container__logotipo__content">
+          <h4 class="container__logotipo__content__title">Aplicacion Correcta</h4>
+          <div class="container__logotipo__content__variantes">
+            <div class="variante">
+              <h5 class="variante__title">Positivo</h5>
+              <div class="variante__card variante__card__white">
+                <img src="img/positive-logo.png" alt="">
+              </div>
+            </div>
+            <div class="variante">
+              <h5 class="variante__title">Negativo</h5>
+              <div class="variante__card variante__card__black">
+                <img src="img/negative-logo.png" alt="">
+              </div>
+            </div>
+            <div>
+              <p class="variante__descrp">
+                Nuestro logotipo solamente podrá usarse en positivo y negativo, y cambiará dependiendo el formato en donde pueda ser usado, cualquier otra forma no será valida y no se podrá aplicar color para resaltar la marca.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="container__logotipo__content container__logotipo__centro">
+          <h3 class="container__logotipo__content__subtitle">Cobranding</h3>
+          <p class="container__logotipo__content__txt">
+            Es muy común encontrar nuestro logo acompañado de otras marcas por la cercanía y alianzas constantes para poder darle a nuestros usuarios beneficios únicos. <br> <br>Por eso es importante respetarlas distancias mínimas y la altura de ellas, en donde siempre nuestra marca será la más relevante del cobranding.
+          </p>
+          <div class="container__logotipo__content__rules">
+            <img src="img/logo_cobranding.png" alt="">
+          </div>
+        </div>
+        <div class="container__logotipo__content">
+          <h3 class="container__logotipo__content__subtitle container__logotipo__subcentro">Usos Incorrectos</h3>
+          <div class="incorrect">
+            <div class="incorrect__title">
+              DON'T
+            </div>
+            <div class="incorrect__content">
+              <div class="incorrect__content__fila">
+                <div class="incorrect__content__fila__ej">
+                  <img src="img/error-one.png" alt="">
+                </div>
+                <div class="incorrect__content__fila__txt">
+                  Nuestro logotipo siempre a la derecha 
+                </div>
+              </div>
+              <div class="incorrect__content__fila">
+                <div class="incorrect__content__fila__ej">
+                  <img src="img/error-two.png" alt="">
+                </div>
+                <div class="incorrect__content__fila__txt">
+                  Siempre será con tipografía Sequel Roman Head 
+                </div>
+              </div>
+              <div class="incorrect__content__fila">
+                <div class="incorrect__content__fila__ej">
+                  <img src="img/error-three.png" alt="">
+                </div>
+                <div class="incorrect__content__fila__txt">
+                  No cambiar tipografía y mayúsculas 
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container__elementos">
+      <div class="subtitle_section" id="seccion-elementos">
+        Elementos Visuales
+      </div>
+      <div class="container__elementos__content">
+        <div class="elementos__hero">
+          <div class="elementos__hero__side">
+            <h2 class="elementos__hero__title">RappiCuenta</h2>
+            <div class="elementos__hero__pill">Persona natural</div>
+          </div>
+          <div class="elementos__hero__img">
+            <img src="img/visual-man.png" alt="Persona con RappiCuenta">
+          </div>
+          <div class="elementos__hero__side">
+            <h2 class="elementos__hero__title">RappiCuenta</h2>
+            <div class="elementos__hero__pill">Persona natural con Negocio</div>
+          </div>
+        </div>
+        <div class="elementos__description">
+          <p>
+            Para que todo se sienta como parte del mismo universo, compartimos un ADN visual. Nuestra tipografía, paleta de color (y sus reglas de oro) y la dirección de shooting son la base de RappiPay y no cambian en esta sección de RappiCuenta. Puedes repasar estos pilares en el capítulo de nuestra marca RappiPay.
+          </p>
+          <p class="elementos__description--highlight">
+            Ahora, entremos en el universo de la RappiCuenta. En este capítulo descubrirás la personalidad única de este producto: el shooting de personajes para 'Persona Natural' y 'Persona Natural con Negocio', buenos usos visuales y las guías legales.
+          </p>
+        </div>
+        <div class="fotografia">
+        <div class="fotografia__subtitle container__logotipo__content__subtitle" id="seccion-fotografia">Fotografía</div>
+          <div class="fotografia__container">
+            <div class="shooting-section">
+              <div class="shooting-header">
+                <h3 class="shooting-title">Shooting para RappiCuenta persona natural</h3>
+                <div class="shooting-palette">
+                  <span class="color-swatch" style="background: #93A1A2;"></span>
+                  <span class="color-swatch" style="background: #E1E6EA;"></span>
+                  <span class="color-swatch" style="background: #EBE8E3;"></span>
+                  <span class="color-swatch" style="background: #DFE6EC;"></span>
+                  <span class="color-swatch" style="background: #22292F;"></span>
+                </div>
+              </div>
+              <div class="carousel-wrapper">
+                <div class="carousel" id="carousel-personal">
+                  <div class="carousel__item"><img src="img/carrouseblack_1.png" alt=""></div>
+                  <div class="carousel__item"><img src="img/carrouseblack_2.png" alt=""></div>
+                  <div class="carousel__item"><img src="img/carrouseblack_3.png" alt=""></div>
+                  <div class="carousel__item"><img src="img/carrouseblack_4.png" alt=""></div>
+                  <div class="carousel__item"><img src="img/carrouseblack_5.png" alt=""></div>
+                </div>
+              </div>
+              <div class="shooting-divider"></div>
+            </div>
+                        <div class="shooting-section">
+              <div class="shooting-header">
+                <h3 class="shooting-title">Shooting para RappiCuenta persona natural - Contexto</h3>
+                <div class="shooting-palette">
+                  <span class="color-swatch" style="background: #949FA6;"></span>
+                  <span class="color-swatch" style="background: #E2E6E9;"></span>
+                  <span class="color-swatch" style="background: #E9E7E2;"></span>
+                  <span class="color-swatch" style="background: #E2E6E9;"></span>
+                  <span class="color-swatch" style="background: #24282C;"></span>
+                  <span class="color-swatch" style="background: #D6C6B9;"></span>
+                  <span class="color-swatch" style="background: #F4C771;"></span>
+                  <span class="color-swatch" style="background: #CECECF;"></span>
+                  <span class="color-swatch" style="background: #968C80;"></span>
+                </div>
+              </div>
+              <div class="carousel-wrapper">
+                <div class="carousel" id="carousel-personal">
+                  <div class="carousel__item"><img src="img/carrouselwhite_1.png" alt=""></div>
+                  <div class="carousel__item"><img src="img/carrouselwhite_2.png" alt=""></div>
+                  <div class="carousel__item"><img src="img/carrouselwhite_3.png" alt=""></div>
+                  <div class="carousel__item"><img src="img/carrouselwhite_4.png" alt=""></div>
+                  <div class="carousel__item"><img src="img/carrouselwhite_5.png" alt=""></div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
